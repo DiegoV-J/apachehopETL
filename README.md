@@ -3,10 +3,10 @@
 [![Apache Hop](https://img.shields.io/badge/Orchestrator-Apache%20Hop-blue?logo=apache)](https://hop.apache.org/)
 [![Database](https://img.shields.io/badge/Database-MySQL%208.0-orange?logo=mysql)](https://www.mysql.com/)
 [![Storage](https://img.shields.io/badge/Format-Apache%20Parquet-green)](https://parquet.apache.org/)
-[![BI Ready](https://img.shields.io/badge/Analytics-Power%20BI-yellow?logo=powerbi)](https://powerbi.microsoft.com/)
+[![SQL](https://img.shields.io/badge/Quality-SQL%20Audit-informational)](consultas.sql)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](https://opensource.org/licenses/MIT)
 
-Pipeline automatizado de datos (ETL) desarrollado con **Apache Hop** para extraer, limpiar, homologar y persistir más de **12.8 millones de registros cinematográficos** provenientes de fuentes heterogéneas (**IMDb**, **MovieLens** y **Box Office Mojo**). El pipeline consolida los datos limpios en una base de datos relacional **MySQL** y exporta un archivo columnar **Apache Parquet** optimizado para visualización y analítica de alto rendimiento en **Power BI**.
+Pipeline automatizado de datos (ETL) desarrollado al 100% con código propio en **Apache Hop** para extraer, limpiar, homologar y persistir más de **12.87 millones de registros cinematográficos** provenientes de fuentes heterogéneas (**IMDb**, **MovieLens** y **Box Office Mojo**). El pipeline consolida los datos limpios en una base de datos relacional **MySQL 8.0** (Docker), exporta un archivo columnar **Apache Parquet** (`334,067` películas limpias) y valida calidad y rankings mediante auditoría **SQL** (`consultas.sql`).
 
 ---
 
@@ -37,7 +37,7 @@ flowchart TD
     subgraph DEST["Destinos Analíticos"]
         D1[("MySQL: imdb_clean_final<br/>334,067 películas")]
         D2["staging/imdb_clean.parquet<br/>Columnar Storage (15 MB)"]
-        D3["Power BI / Dashboards<br/>Visualización & KPIs"]
+        D3["consultas.sql<br/>Auditoría SQL & Rankings"]
     end
 
     A1 & A2 --> INGEST
@@ -68,8 +68,6 @@ apachehopETL/
 ├── docs/                         # Documentación técnica extendida
 │   ├── DOCUMENTACION_PROYECTO_ETL.md
 │   └── FUENTES_RAW.md
-├── notebooks/                    # Análisis exploratorio y prototipos
-│   └── movies-dataset-analysis-and-box-office-prediction.ipynb
 ├── raw/                          # Directorio para fuentes crudas (ignorado en git)
 │   ├── .gitkeep
 │   └── FUENTES_RAW.md            # Enlaces y especificaciones para descargar datos
